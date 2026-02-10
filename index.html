@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Promedio mensual de ingresos</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.7.76/pdf.min.mjs" type="module"></script>
+  </head>
+  <body>
+    <main class="container">
+      <h1>Calculadora de promedio mensual de ingresos</h1>
+      <p class="intro">
+        Carga tus estados de cuenta bancarios en PDF para identificar depósitos válidos por mes y calcular el promedio mensual.
+      </p>
+
+      <section class="card">
+        <h2>1) Datos del solicitante</h2>
+        <div class="grid two">
+          <label>
+            Nombre
+            <input id="nombre" type="text" placeholder="Ej. Ana Pérez" />
+          </label>
+
+          <label>
+            Tipo de ingreso
+            <select id="tipoPersona">
+              <option value="asalariado">Asalariado (3 estados de cuenta)</option>
+              <option value="independiente">Independiente (6 estados de cuenta)</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2) Carga de estados de cuenta</h2>
+        <p id="instrucciones" class="hint"></p>
+        <div id="uploads" class="uploads"></div>
+      </section>
+
+      <section class="card actions">
+        <button id="procesarBtn">Procesar ingresos</button>
+      </section>
+
+      <section class="card" id="resultadosCard" hidden>
+        <h2>3) Resumen por mes</h2>
+        <div id="resumenMensual"></div>
+        <div id="resumenFinal" class="final"></div>
+      </section>
+    </main>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
